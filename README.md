@@ -1,2 +1,2 @@
 # wm9qf
-python solo assignment
+python individual assignment for PAI(WM9QF): WMG MSc Applied AI 
