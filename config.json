@@ -1,0 +1,11 @@
+{
+  "raw_csv_path": "data/Supermarket_dataset_PAI.csv",
+  "cleaned_csv_path": "data/cleaned_baskets.csv",
+  "quarantine_csv_path": "outputs/quarantined_rows.csv",
+  "db_path": "data/basket_analytics.db",
+  "schema_path": "schema.sql",
+  "log_path": "outputs/activity.log",
+  "date_format": "%d-%m-%Y",
+  "duplicate_strategy": "aggregate",
+  "default_top_k": 10
+}

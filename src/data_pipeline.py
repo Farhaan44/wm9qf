@@ -32,14 +32,14 @@ class DataCleaner:
         df = raw_df.copy()
         raw_count = len(df)
 
-        # 1. Remove missing or placeholder values
+        # Remove missing or placeholder values
         placeholders = ["", "na", "n/a", "nan", "null", "none", "-", "unknown"]
         for col in ["Member_number", "Date", "itemDescription"]:
             is_bad = df[col].str.strip().str.lower().isin(placeholders)
             df = df[~is_bad].copy()
         missing_dropped = raw_count - len(df)
 
-        # 2. Keep only positive whole numbers for Member_number
+        # Keep only positive whole numbers for Member_number
         before = len(df)
         is_valid_member = df["Member_number"].str.strip().str.isdigit()
         df = df[is_valid_member].copy()
@@ -47,7 +47,7 @@ class DataCleaner:
         df = df[df["member_id"] > 0].copy()
         bad_members_dropped = before - len(df)
 
-        # 3. Convert DD-MM-YYYY dates to YYYY-MM-DD
+        # Convert DD-MM-YYYY dates to YYYY-MM-DD
         before = len(df)
         parsed_dates = pd.to_datetime(
             df["Date"].str.strip(),
@@ -66,11 +66,11 @@ class DataCleaner:
         casing_fixed = int((lowercase_items != no_extra_spaces).sum())
         df["item_name"] = lowercase_items
 
-        # 5. Sort by date and create a basket ID (Member + Date)
+        # Sort by date and create a basket ID (Member + Date)
         df = df.sort_values(["transaction_date", "member_id", "item_name"])
         df["transaction_id"] = df["member_id"].astype(str) + "_" + df["transaction_date"]
 
-        # 6. Handle duplicate rows (same member, same date, same item)
+        #Handle duplicate rows (same member, same date, same item)
         duplicates_found = int(df.duplicated(subset=["transaction_id", "item_name"]).sum())
 
         if self.duplicate_mode == "aggregate":
@@ -86,7 +86,7 @@ class DataCleaner:
                 ["transaction_id", "member_id", "transaction_date", "item_name", "quantity"]
             ]
 
-        # 7. Store a summary dictionary of what was cleaned
+        # Store a summary dictionary of what was cleaned
         report = {
             "raw_rows": raw_count,
             "missing_dropped": missing_dropped,
